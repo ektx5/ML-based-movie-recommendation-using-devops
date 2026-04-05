@@ -2,22 +2,22 @@ import pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
-# Sample dataset
-data = [
-    "fitness workout gym muscle training",
-    "healthy food diet nutrition recipes",
-    "travel adventure vlog tourism places",
-    "yoga meditation mental health",
-    "street food cooking recipes",
-    "mountain trekking hiking travel"
-]
+# Load dataset
+df = pd.read_csv("netflix_titles.csv")
 
-vectorizer = TfidfVectorizer()
-vectors = vectorizer.fit_transform(data)
+# Keep only needed columns
+df = df[['title', 'description']].dropna()
+
+# Convert descriptions into vectors
+vectorizer = TfidfVectorizer(stop_words='english')
+vectors = vectorizer.fit_transform(df['description'])
 
 def recommend(user_input):
     user_vec = vectorizer.transform([user_input])
     similarity = cosine_similarity(user_vec, vectors)
 
-    index = similarity.argmax()
-    return data[index]
+    # Get top 5 recommendations
+    indices = similarity[0].argsort()[-5:][::-1]
+
+    results = df.iloc[indices]['title'].tolist()
+    return results
