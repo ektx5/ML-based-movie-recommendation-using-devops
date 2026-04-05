@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Recommendation</title>
+</head>
+<body>
+    <h1>AI Content Recommendation System</h1>
+
+    <h2>Enter Interest:</h2>
+    <form method="post">
+        <input type="text" name="interest" placeholder="fitness / food / travel">
+        <button type="submit">Get Recommendation</button>
+    </form>
+
+    {% if result %}
+        <h3>Recommended:</h3>
+        <p>{{ result }}</p>
+    {% endif %}
+</body>
+</html>
