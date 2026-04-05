@@ -1,20 +1,69 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>AI Recommendation</title>
+    <title>AI Recommendation System</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(to right, #667eea, #764ba2);
+            color: white;
+            text-align: center;
+            padding-top: 100px;
+        }
+
+        input {
+            padding: 10px;
+            width: 300px;
+            border-radius: 5px;
+            border: none;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #ff7e5f;
+            border: none;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .box {
+            background: rgba(255,255,255,0.2);
+            padding: 20px;
+            border-radius: 10px;
+            display: inline-block;
+        }
+    </style>
 </head>
 <body>
-    <h1>AI Content Recommendation System</h1>
 
-    <h2>Enter Interest:</h2>
-    <form method="post">
-        <input type="text" name="interest" placeholder="fitness / food / travel">
-        <button type="submit">Get Recommendation</button>
-    </form>
+    <div class="box">
+        <h1>AI Content Recommendation</h1>
 
-    {% if result %}
-        <h3>Recommended:</h3>
-        <p>{{ result }}</p>
-    {% endif %}
+        <form method="post">
+
+            <select name="interest">
+                <option value="fitness">Fitness</option>
+                <option value="food">Food</option>
+                <option value="travel">Travel</option>
+                <option value="yoga">Yoga</option>
+            </select>
+
+            <br><br>
+
+            <button type="submit">Get Recommendation</button>
+
+        </form>
+
+        <h3>{{ result }}</h3>
+        
+    </div>
+    <h2>Search History</h2>
+        <ul>
+        {% for item in history %}
+            <li>{{ item[0] }} → {{ item[1] }}</li>
+        {% endfor %}
+        </ul>
+
 </body>
 </html>
