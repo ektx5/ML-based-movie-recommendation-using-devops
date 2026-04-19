@@ -18,9 +18,10 @@ API_KEY = "bad32de0"
 
 # Function to fetch poster
 def get_poster(title):
-    url = f"http://www.omdbapi.com/?t={title}&apikey={API_KEY}"
+    url = "http://www.omdbapi.com/"
+    params = {"t": title, "apikey": API_KEY}
     try:
-        res = requests.get(url).json()
+        res = requests.get(url, params=params).json()
         return res.get("Poster", "")
     except:
         return ""
